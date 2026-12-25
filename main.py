@@ -10,18 +10,20 @@ client = OpenAI(
 )
 
 while True:
-    user_input = input("\nYou: ");
+    user_input = input("You: ")
 
-    if user_input.lower() in ["exit", "end"] :
+    if user_input.lower() in ["exit", "break"]:
         break;
 
     response = client.chat.completions.create(
-        model = os.getenv("MODEL"),
-        messages=[{
+        model = os.getenv("MODEL", "gpt-4o-mini"),
+        messages = [{
             "role":"user",
-            "content":user_input
+            "content": user_input
         }]
-
     )
 
-    print("Assistance: " + response.choices[0].message.content)
+
+print("Assistance: ", response.choices[0].messages.content)
+
+
